@@ -11,6 +11,7 @@ const BASE = 'https://raw.githubusercontent.com/wangmiaozero/pi-harness/main/'
 // Curated hero/showcase/theme renders keep their stable file names and sizes.
 const sources = [
   ['workspace.webp','docs/功能界面/经典主题/工作区.png',1800],
+  ['images.webp','docs/功能界面/经典主题/图像-热门.png',1800],
   ['harness.webp','docs/功能界面/经典主题/工具Harness-1.png',1800],
   ['agents.webp','docs/功能界面/经典主题/多智能体-团队.png',1800],
   ['architecture.webp','docs/功能界面/经典主题/项目架构-1.png',1800],
@@ -30,7 +31,7 @@ const sources = [
   ['theme-liquid.webp','docs/主题展示/经典主题/macos27.png',1200],
 ]
 
-/** Every image under assets/docs also gets a full-size slug render for the gallery. */
+/** Only product screenshots and themes belong in the public gallery. */
 async function discover(dir, prefix = '') {
   const found = []
   for (const entry of await fs.readdir(dir, { withFileTypes: true })) {
@@ -60,12 +61,12 @@ async function loadBytes(file) {
 
 await fs.mkdir(output, { recursive:true })
 let ok = 0
-const jobs = sources.map(([out, file, width]) => ({ out, file, width, slug: null }))
-for (const rel of await discover(localDocs)) {
-  const file = `docs/${rel}`
-  const slug = `${rel.split('/').join('--').replace(/\.(png|jpe?g)$/i, '')}.webp`
-  if (jobs.some(j => j.file === file)) jobs.push({ out: slug, file, width: 1800, slug })
-  else jobs.push({ out: slug, file, width: 1800, slug })
+const jobs = sources.map(([out, file, width]) => ({ out, file, width }))
+for (const section of ['功能界面', '主题展示']) {
+  for (const rel of await discover(path.join(localDocs, section), section)) {
+    const out = rel.replaceAll('/', '--').replace(/\.(png|jpe?g)$/i, '.webp')
+    jobs.push({ out, file: `docs/${rel}`, width: 1800 })
+  }
 }
 for (const { out, file, width } of jobs) {
   const bytes = await loadBytes(file)

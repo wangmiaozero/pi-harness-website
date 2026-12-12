@@ -13,9 +13,10 @@ function images(dir) {
   })
 }
 
-test('gallery covers every bundled upstream image exactly once', () => {
+test('gallery covers every product screenshot and theme exactly once', () => {
   assert.equal(new Set(galleryFiles).size, galleryFiles.length, 'duplicate gallery image')
-  assert.deepEqual([...galleryFiles].sort(), images('assets/docs').sort())
+  const screenshots = [...images('assets/docs/功能界面'), ...images('assets/docs/主题展示')]
+  assert.deepEqual([...galleryFiles].sort(), screenshots.sort())
 })
 
 test('all gallery, showcase and theme images have sources and optimized renders', () => {

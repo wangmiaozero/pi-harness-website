@@ -4,11 +4,11 @@ Browse the current Pi-Harness interface, desktop companion, themes, and communit
 
 Pi-Harness 截图按功能界面、主题展示和社区资源分类，点击图片链接可查看原图。
 
-The provider, ChatGPT sign-in, and Free Models screenshots were refreshed on 2026-11-15 using Pi-Harness 2.4.8. The account and usage figures are examples.
+The Models page screenshots were refreshed on 2026-11-17 using Pi-Harness 2.4.10. The ChatGPT sign-in and Free Models screenshots are from 2.4.8. Account and usage figures are examples.
 
-提供商、ChatGPT 授权和免费模型截图于 2026-11-15 使用 Pi-Harness 2.4.8 更新。截图中的账户和用量为示例。
+「模型」页截图于 2026-11-17 使用 Pi-Harness 2.4.10 更新。ChatGPT 授权和免费模型截图来自 2.4.8。截图中的账户和用量为示例。
 
-[English](https://github.com/wangmiaozero/pi-harness/blob/main/README.md) · [简体中文](https://github.com/wangmiaozero/pi-harness/blob/main/README.zh-CN.md) · [繁體中文](https://github.com/wangmiaozero/pi-harness/blob/main/README.zh-TW.md) · [日本語](https://github.com/wangmiaozero/pi-harness/blob/main/README.ja-JP.md) · [한국어](https://github.com/wangmiaozero/pi-harness/blob/main/README.ko-KR.md) · [Русский](https://github.com/wangmiaozero/pi-harness/blob/main/README.ru-RU.md) · [Français](https://github.com/wangmiaozero/pi-harness/blob/main/README.fr-FR.md) · [Deutsch](https://github.com/wangmiaozero/pi-harness/blob/main/README.de-DE.md)
+[English](https://github.com/wangmiaozero/pi-harness/blob/main/README.md) · [简体中文](https://github.com/wangmiaozero/pi-harness/blob/main/README.zh-CN.md) · [繁體中文](https://github.com/wangmiaozero/pi-harness/blob/main/README.zh-TW.md) · [日本語](https://github.com/wangmiaozero/pi-harness/blob/main/README.ja-JP.md) · [한국어](https://github.com/wangmiaozero/pi-harness/blob/main/README.ko-KR.md) · [Русский](https://github.com/wangmiaozero/pi-harness/blob/main/README.ru-RU.md) · [Français](https://github.com/wangmiaozero/pi-harness/blob/main/README.fr-FR.md) · [Deutsch](https://github.com/wangmiaozero/pi-harness/blob/main/README.de-DE.md) · [Español](https://github.com/wangmiaozero/pi-harness/blob/main/README.es-ES.md)
 
 [Agent settings guide / 智能体设置使用指南](agent-settings.md) · [Changelog / 更新日志](https://github.com/wangmiaozero/pi-harness/blob/main/CHANGELOG.md)
 
@@ -25,6 +25,11 @@ https://github.com/user-attachments/assets/98708766-f490-4506-a33f-f1376d41770f
 | Interface / 界面                               | Screenshots / 截图                                                                                                                 |
 | ---------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
 | Workspace / 工作区                             | [工作区](功能界面/经典主题/工作区.png)                                                                                             |
+| Images / 图像                                  | [Featured / 热门](功能界面/经典主题/图像-热门.png) · [My images / 我的图像](功能界面/经典主题/图像-我的图像.png)                   |
+| Image templates / 图像模板                     | [Templates / 模板](功能界面/经典主题/图像-模板.png) · [Reference image / 参考图](功能界面/经典主题/图像-参考图.png)                |
+| Creation modes / 创作模式                      | [Mode picker / 模式选择](功能界面/经典主题/图像-创作模式.png) · [Custom / 自定义](功能界面/经典主题/图像-自定义.png)               |
+| Generation settings / 生成设置                 | [Size, style and quality / 尺寸、风格与画质](功能界面/经典主题/图像-生成设置.png)                                                  |
+| Image editor / 图像编辑                        | [Versions / 版本](功能界面/经典主题/图像-编辑器.png) · [Mark changes / 标注修改](功能界面/经典主题/图像-标注修改.png)              |
 | File editing / 文件编辑                        | [代码编辑](功能界面/经典主题/代码编辑.png)                                                                                         |
 | Conversation history / 会话历史                | [会话历史](功能界面/经典主题/会话历史.png)                                                                                         |
 | Session cleanup / 会话清理                     | [会话清理](功能界面/经典主题/会话清理.png)                                                                                         |
@@ -46,6 +51,10 @@ https://github.com/user-attachments/assets/98708766-f490-4506-a33f-f1376d41770f
 | MCP servers and marketplace / MCP 服务器与市场 | [服务器](功能界面/经典主题/MCP服务器.png) · [市场](功能界面/经典主题/MCP市场.png)                                                  |
 | Subagents / 子智能体                           | [子智能体](功能界面/经典主题/子智能体.png)                                                                                         |
 | Remote hosts / 远程主机                        | [远程主机](功能界面/经典主题/远程主机.png)                                                                                         |
+
+The image library and version history show sample artwork.
+
+「我的图像」和版本记录中展示的是示例作品。
 
 The Multi-Agent screenshots show a configured example before execution (idle agents and pending tasks).
 
@@ -104,7 +113,7 @@ Voice screenshots show setup and preparation before a call; MCP and remote host 
 <table>
   <tr>
     <td width="580" align="center" valign="middle">
-        <a href="https://infistar.cc/register?aff=S26RFM4B&ref_source=link" style="color:transparent;background-color:transparent;text-decoration:none;border:none;"><img src="https://github.com/wangmiaozero/pi-harness/blob/main/docs/assets/infistar-banner.png?raw=true" width="560" alt="Pi-Harness × Infistar.cc 无限星河" style="color:transparent;background-color:transparent;text-decoration:none;border:none;" /></a>
+        <a href="https://infistar.cc/register?aff=S26RFM4B&ref_source=link" style="color:transparent;background-color:transparent;text-decoration:none;border:none;"><img src="assets/infistar-banner.png" width="560" alt="Pi-Harness × Infistar.cc 无限星河" style="color:transparent;background-color:transparent;text-decoration:none;border:none;" /></a>
     </td>
     <td valign="middle">
       Pi-Harness × Infistar.cc 无限星河｜Claude、GPT、Gemini、Grok、DeepSeek 等，一个 Key，只花官方价的零头，省 99%；低至官方 0.1 折，100% 官方纯血，每个模型都能验真；上千线路安全冗余自动切换，200+ 模型、16 个品牌，一个 Key 搞定。<br>
@@ -113,7 +122,7 @@ Voice screenshots show setup and preparation before a call; MCP and remote host 
   </tr>
   <tr>
     <td width="580" align="center" valign="middle">
-        <a href="https://cloud.tencent.com/act/cps/redirect?redirect=6871&amp;cps_key=ece2099a1da90c2f7a4a4c437ad623f8&amp;from=console" style="color:transparent;background-color:transparent;text-decoration:none;border:none;"><img src="https://github.com/wangmiaozero/pi-harness/blob/main/docs/assets/workbuddy-banner.jpg?raw=true" width="560" alt="腾讯云 WorkBuddy" style="color:transparent;background-color:transparent;text-decoration:none;border:none;" /></a>
+        <a href="https://cloud.tencent.com/act/cps/redirect?redirect=6871&amp;cps_key=ece2099a1da90c2f7a4a4c437ad623f8&amp;from=console" style="color:transparent;background-color:transparent;text-decoration:none;border:none;"><img src="assets/workbuddy-banner.jpg" width="560" alt="腾讯云 WorkBuddy" style="color:transparent;background-color:transparent;text-decoration:none;border:none;" /></a>
     </td>
     <td valign="middle">
       【腾讯云】WorkBuddy 全场景 AI 办公工作台，团队旗舰版低至198元/月<br>

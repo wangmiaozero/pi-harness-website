@@ -11,6 +11,7 @@ const { t, openImage } = useSite()
 const filter = ref<'all' | GalleryCategory>('all')
 const labels: Record<GalleryCategory, MessageKey> = {
   classic: 'gallery.classic',
+  images: 'screenshots.images.label',
   ming: 'gallery.ming',
   standard: 'gallery.standard',
   themes: 'gallery.themes',

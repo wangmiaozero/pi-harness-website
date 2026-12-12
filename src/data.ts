@@ -12,20 +12,21 @@ const LOCAL = import.meta.env.VITE_LOCAL_ASSETS !== 'false'
 
 export const screenshots = [
   { key: 'workspace', category: 'screenshots.workspace.label', file: 'docs/功能界面/经典主题/工作区.png', local: 'workspace.webp', label: '01', title: 'screenshots.workspace.title', description: 'screenshots.workspace.description' },
-  { key: 'harness', category: 'screenshots.harness.label', file: 'docs/功能界面/经典主题/工具Harness-1.png', local: 'harness.webp', label: '02', title: 'screenshots.harness.title', description: 'screenshots.harness.description' },
-  { key: 'agents', category: 'screenshots.agents.label', file: 'docs/功能界面/经典主题/多智能体-团队.png', local: 'agents.webp', label: '03', title: 'screenshots.agents.title', description: 'screenshots.agents.description' },
-  { key: 'architecture', category: 'screenshots.architecture.label', file: 'docs/功能界面/经典主题/项目架构-1.png', local: 'architecture.webp', label: '04', title: 'screenshots.architecture.title', description: 'screenshots.architecture.description' },
-  { key: 'models', category: 'screenshots.models.label', file: 'docs/功能界面/经典主题/Provider与模型-1.png', local: 'models.webp', label: '05', title: 'screenshots.models.title', description: 'screenshots.models.description' },
-  { key: 'chatgpt', category: 'screenshots.chatgpt.label', file: 'docs/功能界面/经典主题/ChatGPT授权.png', local: 'chatgpt-sign-in.webp', label: '06', title: 'screenshots.chatgpt.title', description: 'screenshots.chatgpt.description' },
-  { key: 'freeModels', category: 'screenshots.freeModels.label', file: 'docs/功能界面/经典主题/免费模型.png', local: 'free-models.webp', label: '07', title: 'screenshots.freeModels.title', description: 'screenshots.freeModels.description' },
-  { key: 'capabilities', category: 'screenshots.capabilities.label', file: 'docs/功能界面/经典主题/能力中心-1.png', local: 'capabilities.webp', label: '08', title: 'screenshots.capabilities.title', description: 'screenshots.capabilities.description' },
-  { key: 'voice', category: 'screenshots.voice.label', file: 'docs/功能界面/经典主题/实时语音.png', local: 'voice.webp', label: '09', title: 'screenshots.voice.title', description: 'screenshots.voice.description' },
-  { key: 'mcp', category: 'screenshots.mcp.label', file: 'docs/功能界面/经典主题/MCP市场.png', local: 'mcp.webp', label: '10', title: 'screenshots.mcp.title', description: 'screenshots.mcp.description' },
-  { key: 'subagents', category: 'screenshots.subagents.label', file: 'docs/功能界面/经典主题/子智能体.png', local: 'subagents.webp', label: '11', title: 'screenshots.subagents.title', description: 'screenshots.subagents.description' },
-  { key: 'remoteHosts', category: 'screenshots.remoteHosts.label', file: 'docs/功能界面/经典主题/远程主机.png', local: 'remote-hosts.webp', label: '12', title: 'screenshots.remoteHosts.title', description: 'screenshots.remoteHosts.description' },
-  { key: 'history', category: 'screenshots.history.label', file: 'docs/功能界面/经典主题/会话历史.png', local: 'history.webp', label: '13', title: 'screenshots.history.title', description: 'screenshots.history.description' },
-  { key: 'editor', category: 'screenshots.editor.label', file: 'docs/功能界面/经典主题/代码编辑.png', local: 'editor.webp', label: '14', title: 'screenshots.editor.title', description: 'screenshots.editor.description' },
-  { key: 'companion', category: 'screenshots.companion.label', file: 'docs/功能界面/经典主题/桌宠设置.png', local: 'companion.webp', label: '15', title: 'screenshots.companion.title', description: 'screenshots.companion.description' },
+  { key: 'images', category: 'screenshots.images.label', file: 'docs/功能界面/经典主题/图像-热门.png', local: 'images.webp', label: '02', title: 'screenshots.images.title', description: 'screenshots.images.description' },
+  { key: 'harness', category: 'screenshots.harness.label', file: 'docs/功能界面/经典主题/工具Harness-1.png', local: 'harness.webp', label: '03', title: 'screenshots.harness.title', description: 'screenshots.harness.description' },
+  { key: 'agents', category: 'screenshots.agents.label', file: 'docs/功能界面/经典主题/多智能体-团队.png', local: 'agents.webp', label: '04', title: 'screenshots.agents.title', description: 'screenshots.agents.description' },
+  { key: 'architecture', category: 'screenshots.architecture.label', file: 'docs/功能界面/经典主题/项目架构-1.png', local: 'architecture.webp', label: '05', title: 'screenshots.architecture.title', description: 'screenshots.architecture.description' },
+  { key: 'models', category: 'screenshots.models.label', file: 'docs/功能界面/经典主题/Provider与模型-1.png', local: 'models.webp', label: '06', title: 'screenshots.models.title', description: 'screenshots.models.description' },
+  { key: 'chatgpt', category: 'screenshots.chatgpt.label', file: 'docs/功能界面/经典主题/ChatGPT授权.png', local: 'chatgpt-sign-in.webp', label: '07', title: 'screenshots.chatgpt.title', description: 'screenshots.chatgpt.description' },
+  { key: 'freeModels', category: 'screenshots.freeModels.label', file: 'docs/功能界面/经典主题/免费模型.png', local: 'free-models.webp', label: '08', title: 'screenshots.freeModels.title', description: 'screenshots.freeModels.description' },
+  { key: 'capabilities', category: 'screenshots.capabilities.label', file: 'docs/功能界面/经典主题/能力中心-1.png', local: 'capabilities.webp', label: '09', title: 'screenshots.capabilities.title', description: 'screenshots.capabilities.description' },
+  { key: 'voice', category: 'screenshots.voice.label', file: 'docs/功能界面/经典主题/实时语音.png', local: 'voice.webp', label: '10', title: 'screenshots.voice.title', description: 'screenshots.voice.description' },
+  { key: 'mcp', category: 'screenshots.mcp.label', file: 'docs/功能界面/经典主题/MCP市场.png', local: 'mcp.webp', label: '11', title: 'screenshots.mcp.title', description: 'screenshots.mcp.description' },
+  { key: 'subagents', category: 'screenshots.subagents.label', file: 'docs/功能界面/经典主题/子智能体.png', local: 'subagents.webp', label: '12', title: 'screenshots.subagents.title', description: 'screenshots.subagents.description' },
+  { key: 'remoteHosts', category: 'screenshots.remoteHosts.label', file: 'docs/功能界面/经典主题/远程主机.png', local: 'remote-hosts.webp', label: '13', title: 'screenshots.remoteHosts.title', description: 'screenshots.remoteHosts.description' },
+  { key: 'history', category: 'screenshots.history.label', file: 'docs/功能界面/经典主题/会话历史.png', local: 'history.webp', label: '14', title: 'screenshots.history.title', description: 'screenshots.history.description' },
+  { key: 'editor', category: 'screenshots.editor.label', file: 'docs/功能界面/经典主题/代码编辑.png', local: 'editor.webp', label: '15', title: 'screenshots.editor.title', description: 'screenshots.editor.description' },
+  { key: 'companion', category: 'screenshots.companion.label', file: 'docs/功能界面/经典主题/桌宠设置.png', local: 'companion.webp', label: '16', title: 'screenshots.companion.title', description: 'screenshots.companion.description' },
 ] as const satisfies readonly { key: string; file: string; local: string; title: MessageKey; description: MessageKey; label: string; category: MessageKey }[]
 
 export const themes = [
@@ -51,7 +52,7 @@ export function fallbackPicture(item: { file: string }) {
   return `${RAW}${item.file.split('/').map(encodeURIComponent).join('/')}`
 }
 
-export type GalleryCategory = 'classic' | 'ming' | 'standard' | 'themes'
+export type GalleryCategory = 'classic' | 'images' | 'ming' | 'standard' | 'themes'
 export interface GalleryItem { category: GalleryCategory; file: string; local: string; title: MessageKey }
 
 // Product screenshots and theme images from the project's docs directory.
@@ -63,6 +64,15 @@ export const gallery: GalleryItem[] = [
   { category: 'classic', file: 'docs/功能界面/经典主题/桌宠菜单.png', local: '功能界面--经典主题--桌宠菜单.webp', title: 'gallery.petMenu' },
   { category: 'classic', file: 'docs/功能界面/经典主题/桌宠动作.png', local: '功能界面--经典主题--桌宠动作.webp', title: 'gallery.petActions' },
   { category: 'classic', file: 'docs/功能界面/经典主题/工作区.png', local: '功能界面--经典主题--工作区.webp', title: 'screenshots.workspace.title' },
+  { category: 'images', file: 'docs/功能界面/经典主题/图像-热门.png', local: '功能界面--经典主题--图像-热门.webp', title: 'gallery.imageFeatured' },
+  { category: 'images', file: 'docs/功能界面/经典主题/图像-模板.png', local: '功能界面--经典主题--图像-模板.webp', title: 'gallery.imageTemplates' },
+  { category: 'images', file: 'docs/功能界面/经典主题/图像-参考图.png', local: '功能界面--经典主题--图像-参考图.webp', title: 'gallery.imageReference' },
+  { category: 'images', file: 'docs/功能界面/经典主题/图像-创作模式.png', local: '功能界面--经典主题--图像-创作模式.webp', title: 'gallery.imageModes' },
+  { category: 'images', file: 'docs/功能界面/经典主题/图像-自定义.png', local: '功能界面--经典主题--图像-自定义.webp', title: 'gallery.imageCustom' },
+  { category: 'images', file: 'docs/功能界面/经典主题/图像-生成设置.png', local: '功能界面--经典主题--图像-生成设置.webp', title: 'gallery.imageSettings' },
+  { category: 'images', file: 'docs/功能界面/经典主题/图像-我的图像.png', local: '功能界面--经典主题--图像-我的图像.webp', title: 'gallery.imageLibrary' },
+  { category: 'images', file: 'docs/功能界面/经典主题/图像-编辑器.png', local: '功能界面--经典主题--图像-编辑器.webp', title: 'gallery.imageEditor' },
+  { category: 'images', file: 'docs/功能界面/经典主题/图像-标注修改.png', local: '功能界面--经典主题--图像-标注修改.webp', title: 'gallery.imageMarkup' },
   { category: 'classic', file: 'docs/功能界面/经典主题/工具Harness-1.png', local: '功能界面--经典主题--工具Harness-1.webp', title: 'screenshots.harness.title' },
   { category: 'classic', file: 'docs/功能界面/经典主题/工具Harness-2.png', local: '功能界面--经典主题--工具Harness-2.webp', title: 'gallery.harness2' },
   { category: 'classic', file: 'docs/功能界面/经典主题/多智能体-团队.png', local: '功能界面--经典主题--多智能体-团队.webp', title: 'screenshots.agents.title' },
@@ -114,4 +124,4 @@ export const gallery: GalleryItem[] = [
   { category: 'themes', file: 'docs/主题展示/星舰/霜星领航.png', local: '主题展示--星舰--霜星领航.webp', title: 'skins.starship.title' },
 ]
 
-export const galleryCategories: GalleryCategory[] = ['classic', 'ming', 'standard', 'themes']
+export const galleryCategories: GalleryCategory[] = ['classic', 'images', 'ming', 'standard', 'themes']
