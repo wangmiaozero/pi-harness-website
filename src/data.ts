@@ -30,10 +30,11 @@ export const screenshots = [
 ] as const satisfies readonly { key: string; file: string; local: string; title: MessageKey; description: MessageKey; label: string; category: MessageKey }[]
 
 export const themes = [
-  { key: 'ming', file: 'docs/主题展示/大明/月城书姬.png', local: 'theme-ming.webp', title: 'skins.ming.title', description: 'skins.ming.description' },
-  { key: 'starship', file: 'docs/主题展示/星舰/霜星领航.png', local: 'theme-starship.webp', title: 'skins.starship.title', description: 'skins.starship.description' },
-  { key: 'liquid', file: 'docs/主题展示/经典主题/macos27.png', local: 'theme-liquid.webp', title: 'skins.liquid.title', description: 'skins.liquid.description' },
-] as const satisfies readonly { key: string; file: string; local: string; title: MessageKey; description: MessageKey }[]
+  { key: 'ming', label: 'themes.ming', file: 'docs/主题展示/大明/月城书姬.png', local: 'theme-ming.webp', title: 'skins.ming.title', description: 'skins.ming.description' },
+  { key: 'christmas', label: 'themes.christmas', file: 'docs/主题展示/圣诞/圣诞雪人.png', local: 'theme-christmas.webp', title: 'skins.christmas.title', description: 'skins.christmas.description' },
+  { key: 'starship', label: 'themes.starship', file: 'docs/主题展示/星舰/霜星领航.png', local: 'theme-starship.webp', title: 'skins.starship.title', description: 'skins.starship.description' },
+  { key: 'liquid', label: 'themes.macos', file: 'docs/主题展示/经典主题/macos27.png', local: 'theme-liquid.webp', title: 'skins.liquid.title', description: 'skins.liquid.description' },
+] as const satisfies readonly { key: string; label: MessageKey; file: string; local: string; title: MessageKey; description: MessageKey }[]
 
 export const films = [
   { key: 'welcome', file: 'videos/welcome.mp4', poster: 'videos/welcome.jpg', duration: '00:11', title: 'films.welcome.title', description: 'films.welcome.description' },
@@ -122,6 +123,7 @@ export const gallery: GalleryItem[] = [
   { category: 'themes', file: 'docs/主题展示/大明/雪夜笛姬.png', local: '主题展示--大明--雪夜笛姬.webp', title: 'gallery.snowFlute' },
   { category: 'themes', file: 'docs/主题展示/大明/月城书姬.png', local: '主题展示--大明--月城书姬.webp', title: 'skins.ming.title' },
   { category: 'themes', file: 'docs/主题展示/星舰/霜星领航.png', local: '主题展示--星舰--霜星领航.webp', title: 'skins.starship.title' },
+  { category: 'themes', file: 'docs/主题展示/圣诞/圣诞雪人.png', local: '主题展示--圣诞--圣诞雪人.webp', title: 'skins.christmas.title' },
 ]
 
 export const galleryCategories: GalleryCategory[] = ['classic', 'images', 'ming', 'standard', 'themes']

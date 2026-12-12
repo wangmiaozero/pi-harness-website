@@ -27,6 +27,7 @@ const sources = [
   ['editor.webp','docs/功能界面/经典主题/代码编辑.png',1800],
   ['companion.webp','docs/功能界面/经典主题/桌宠设置.png',1800],
   ['theme-ming.webp','docs/主题展示/大明/月城书姬.png',1200],
+  ['theme-christmas.webp','docs/主题展示/圣诞/圣诞雪人.png',1200],
   ['theme-starship.webp','docs/主题展示/星舰/霜星领航.png',1200],
   ['theme-liquid.webp','docs/主题展示/经典主题/macos27.png',1200],
 ]

@@ -1,17 +1,12 @@
 <script setup lang="ts">
 import { ArrowUpRight } from 'lucide-vue-next'
 import { DOCS, SKINS, picture, themes } from '../data'
-import type { MessageKey } from '../i18n'
 import { useSite } from '../composables/useSite'
 import SiteImage from './SiteImage.vue'
 
 const { t, openImage } = useSite()
-const labels = ['themes.ming', 'themes.starship', 'themes.macos'] as const
-const entries = themes.map((item, index) => ({ item, label: labels[index]! }))
-const lead = entries[0]!
-const rest = entries.slice(1)
 
-function open(item: { file: string; local: string; title: MessageKey }) {
+function open(item: (typeof themes)[number]) {
   openImage({ src: picture(item), title: t(item.title), file: item.file })
 }
 </script>
@@ -28,28 +23,23 @@ function open(item: { file: string; local: string; title: MessageKey }) {
         </div>
       </header>
       <div class="portfolio">
-        <button class="shot-button lead" type="button" :aria-label="t('showcase.enlargeLabel')" @click="open(lead.item)">
+        <button
+          v-for="item in themes"
+          :key="item.key"
+          class="shot-button"
+          type="button"
+          :aria-label="t('showcase.enlargeLabel') + ' · ' + t(item.title)"
+          @click="open(item)"
+        >
           <div class="device media">
-            <SiteImage :src="picture(lead.item)" :alt="t(lead.item.title)" :file="lead.item.file" />
+            <SiteImage :src="picture(item)" :alt="t(item.title)" :file="item.file" />
           </div>
           <span class="info">
-            <small>{{ t(lead.label) }}</small>
-            <strong>{{ t(lead.item.title) }}</strong>
-            <em>{{ t(lead.item.description) }}</em>
+            <small>{{ t(item.label) }}</small>
+            <strong>{{ t(item.title) }}</strong>
+            <em>{{ t(item.description) }}</em>
           </span>
         </button>
-        <div class="side">
-          <button v-for="entry in rest" :key="entry.item.key" class="shot-button" type="button" :aria-label="t('showcase.enlargeLabel')" @click="open(entry.item)">
-            <div class="device media">
-              <SiteImage :src="picture(entry.item)" :alt="t(entry.item.title)" :file="entry.item.file" />
-            </div>
-            <span class="info">
-              <small>{{ t(entry.label) }}</small>
-              <strong>{{ t(entry.item.title) }}</strong>
-              <em>{{ t(entry.item.description) }}</em>
-            </span>
-          </button>
-        </div>
       </div>
       <p class="note"><span>{{ t('themes.footnote') }}</span> <a :href="DOCS" target="_blank" rel="noopener noreferrer">{{ t('themes.sources') }} <ArrowUpRight :size="13" /></a></p>
     </div>
@@ -57,8 +47,7 @@ function open(item: { file: string; local: string; title: MessageKey }) {
 </template>
 
 <style scoped>
-.portfolio { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr); gap: 20px; align-items: start; }
-.side { display: grid; gap: 20px; }
+.portfolio { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 20px; align-items: start; }
 .shot-button { display: flex; flex-direction: column; gap: 12px; }
 .info { display: flex; flex-direction: column; gap: 4px; min-width: 0; text-align: left; }
 .info small { color: var(--text-tertiary); font-size: 12px; font-weight: 500; }
