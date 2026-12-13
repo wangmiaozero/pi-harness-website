@@ -5,6 +5,7 @@ import sharp from 'sharp'
 
 const root = path.resolve(import.meta.dirname, '..')
 const output = path.join(root, 'public', 'assets')
+const thumbnails = path.join(output, 'thumbs')
 const localDocs = path.join(root, 'assets', 'docs')
 const BASE = 'https://raw.githubusercontent.com/wangmiaozero/pi-harness/main/'
 
@@ -60,19 +61,24 @@ async function loadBytes(file) {
   }
 }
 
-await fs.mkdir(output, { recursive:true })
+await fs.mkdir(thumbnails, { recursive: true })
 let ok = 0
 const jobs = sources.map(([out, file, width]) => ({ out, file, width }))
 for (const section of ['功能界面', '主题展示']) {
   for (const rel of await discover(path.join(localDocs, section), section)) {
     const out = rel.replaceAll('/', '--').replace(/\.(png|jpe?g)$/i, '.webp')
-    jobs.push({ out, file: `docs/${rel}`, width: 1800 })
+    jobs.push({ out, file: `docs/${rel}`, width: 1800, gallery: true })
   }
 }
-for (const { out, file, width } of jobs) {
+for (const { out, file, width, gallery } of jobs) {
   const bytes = await loadBytes(file)
   if (bytes.byteLength > 40*1024*1024) throw new Error(`Asset too large: ${file}`)
   const image = sharp(bytes, {limitInputPixels: 75_000_000}).rotate()
+  if (gallery) {
+    // The desktop grid shows ~345 CSS pixels per card, including on 2x displays.
+    await image.clone().resize({ width: 720, withoutEnlargement: true })
+      .webp({ quality: 80, effort: 5 }).toFile(path.join(thumbnails, out))
+  }
   const result = await image.resize({width,withoutEnlargement:true}).webp({quality:79,effort:5}).toBuffer()
   await fs.writeFile(path.join(output,out), result)
   console.log(`  ${out} (${Math.round(result.byteLength/1024)} KB)`)

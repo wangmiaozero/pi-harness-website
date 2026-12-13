@@ -4,6 +4,7 @@ import type { AppLanguage } from './i18n/language'
 
 export interface MediaFrame {
   src: string
+  thumbnail?: string
   title: string
   file: string
 }

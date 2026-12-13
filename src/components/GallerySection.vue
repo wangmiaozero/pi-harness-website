@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import { Images } from 'lucide-vue-next'
-import { DOCS, gallery, galleryCategories, picture, type GalleryCategory } from '../data'
+import { DOCS, gallery, galleryCategories, galleryThumbnail, picture, type GalleryCategory } from '../data'
 import type { MessageKey } from '../i18n'
 import { useSite } from '../composables/useSite'
 import SiteImage from './SiteImage.vue'
@@ -20,14 +20,16 @@ const counts = computed(() => Object.fromEntries(galleryCategories.map(category 
 const items = computed(() => filter.value === 'all' ? gallery : gallery.filter(item => item.category === filter.value))
 
 function open(index: number) {
-  const frames = items.value.map(item => ({ src: picture(item), title: t(item.title), file: item.file }))
+  const frames = items.value.map(item => ({
+    src: picture(item), thumbnail: galleryThumbnail(item), title: t(item.title), file: item.file,
+  }))
   const frame = frames[index]
   if (frame) openImage(frame, frames)
 }
 </script>
 
 <template>
-  <section id="gallery" class="section reveal" aria-labelledby="gallery-title">
+  <section id="gallery" class="section" aria-labelledby="gallery-title">
     <div class="container">
       <header class="section-intro">
         <p class="kicker">{{ t('gallery.kicker') }}</p>
@@ -41,7 +43,15 @@ function open(index: number) {
       <div class="grid">
         <button v-for="(item, index) in items" :key="item.local" type="button" class="shot-button tile" :aria-label="t('showcase.enlargeLabel')" @click="open(index)">
           <span class="frame media">
-            <SiteImage :src="picture(item)" :alt="t(item.title)" :file="item.file" />
+            <SiteImage
+              :src="picture(item)"
+              :thumbnail="galleryThumbnail(item)"
+              :priority="index < 3"
+              :alt="t(item.title)"
+              :file="item.file"
+              :width="720"
+              :height="450"
+            />
           </span>
           <span class="meta">
             <small>{{ String(index + 1).padStart(2, '0') }} · {{ t(labels[item.category]) }}</small>

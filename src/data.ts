@@ -56,6 +56,10 @@ export function fallbackPicture(item: { file: string }) {
 export type GalleryCategory = 'classic' | 'images' | 'ming' | 'standard' | 'themes'
 export interface GalleryItem { category: GalleryCategory; file: string; local: string; title: MessageKey }
 
+export function galleryThumbnail(item: GalleryItem) {
+  return LOCAL ? media(`assets/thumbs/${item.local}`) : undefined
+}
+
 // Product screenshots and theme images from the project's docs directory.
 export const gallery: GalleryItem[] = [
   { category: 'classic', file: 'docs/功能界面/经典主题/会话历史.png', local: '功能界面--经典主题--会话历史.webp', title: 'screenshots.history.title' },

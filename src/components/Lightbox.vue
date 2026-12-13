@@ -56,7 +56,16 @@ onUnmounted(() => {
         <button type="button" :aria-label="t('image.close')" @click="closeImage"><X :size="20" /></button>
       </div>
     </div>
-    <SiteImage :key="lightbox.src" class="preview" :src="lightbox.src" :alt="lightbox.title" :file="lightbox.file" eager />
+    <SiteImage
+      :key="lightbox.src"
+      class="preview"
+      :class="{ 'with-thumbnail': lightbox.thumbnail }"
+      :style="lightbox.thumbnail && { backgroundImage: `url('${lightbox.thumbnail}')` }"
+      :src="lightbox.src"
+      :alt="lightbox.title"
+      :file="lightbox.file"
+      eager
+    />
   </div>
 </template>
 
@@ -79,6 +88,11 @@ onUnmounted(() => {
   border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.16); color: #f4f4f2;
 }
 .preview { max-width: min(1200px, 100%); max-height: calc(100vh - 110px); width: auto; height: auto; object-fit: contain; border-radius: 8px; }
+.with-thumbnail {
+  width: min(100%, calc((100vh - 110px) * 1.6));
+  aspect-ratio: 16 / 10;
+  background: center / contain no-repeat;
+}
 @media (max-width: 720px) {
   .lightbox { padding: 84px 10px 12px; }
   .bar p { font-size: 13px; }
