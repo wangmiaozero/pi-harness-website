@@ -63,7 +63,6 @@ onUnmounted(() => {
       :style="lightbox.thumbnail && { backgroundImage: `url('${lightbox.thumbnail}')` }"
       :src="lightbox.src"
       :alt="lightbox.title"
-      :file="lightbox.file"
       eager
     />
   </div>

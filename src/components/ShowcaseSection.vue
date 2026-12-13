@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import { computed, nextTick, ref, watch } from 'vue'
-import { ChevronLeft, ChevronRight, ArrowUpRight } from 'lucide-vue-next'
-import { DOCS, picture, screenshots } from '../data'
+import { ChevronLeft, ChevronRight, ArrowDown } from 'lucide-vue-next'
+import { picture, screenshots } from '../data'
 import { useSite } from '../composables/useSite'
 import SiteImage from './SiteImage.vue'
 
-const { t, openImage, lightbox, reducedMotion } = useSite()
+const { t, openImage, lightbox, reducedMotion, jumpTo } = useSite()
 const slideIndex = ref(0)
 const rail = ref<HTMLElement | null>(null)
 const slide = computed(() => screenshots[slideIndex.value]!)
@@ -13,7 +13,6 @@ const slide = computed(() => screenshots[slideIndex.value]!)
 const frames = computed(() => screenshots.map(item => ({
   src: picture(item),
   title: t(item.title),
-  file: item.file,
 })))
 
 function move(delta: number, focusTab: boolean) {
@@ -59,7 +58,7 @@ function enlarge() {
       <div id="shot-panel" class="stage" role="tabpanel" :aria-labelledby="`shot-tab-${slide.key}`">
         <button class="shot-button" type="button" :aria-label="t('showcase.enlargeLabel')" @click="enlarge">
           <div class="device media">
-            <SiteImage :key="slide.key" class="swap" :src="picture(slide)" :alt="t(slide.title)" :file="slide.file" />
+            <SiteImage :key="slide.key" class="swap" :src="picture(slide)" :alt="t(slide.title)" />
           </div>
         </button>
       </div>
@@ -89,7 +88,7 @@ function enlarge() {
           @click="slideIndex = index"
         >{{ t(item.category) }}</button>
       </div>
-      <a class="text-link" :href="DOCS" target="_blank" rel="noopener noreferrer">{{ t('showcase.browse') }} <ArrowUpRight :size="15" /></a>
+      <a class="text-link" href="#gallery" @click.prevent="jumpTo('gallery')">{{ t('showcase.browse') }} <ArrowDown :size="15" /></a>
     </div>
   </section>
 </template>

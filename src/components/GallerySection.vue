@@ -1,13 +1,12 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { Images } from 'lucide-vue-next'
-import { DOCS, gallery, galleryCategories, galleryThumbnail, picture, type GalleryCategory } from '../data'
+import { ArrowUp, Images } from 'lucide-vue-next'
+import { gallery, galleryCategories, galleryThumbnail, picture, type GalleryCategory } from '../data'
 import type { MessageKey } from '../i18n'
 import { useSite } from '../composables/useSite'
 import SiteImage from './SiteImage.vue'
-import { ArrowUpRight } from 'lucide-vue-next'
 
-const { t, openImage } = useSite()
+const { t, openImage, jumpTo } = useSite()
 const filter = ref<'all' | GalleryCategory>('all')
 const labels: Record<GalleryCategory, MessageKey> = {
   classic: 'gallery.classic',
@@ -21,7 +20,7 @@ const items = computed(() => filter.value === 'all' ? gallery : gallery.filter(i
 
 function open(index: number) {
   const frames = items.value.map(item => ({
-    src: picture(item), thumbnail: galleryThumbnail(item), title: t(item.title), file: item.file,
+    src: picture(item), thumbnail: galleryThumbnail(item), title: t(item.title),
   }))
   const frame = frames[index]
   if (frame) openImage(frame, frames)
@@ -48,7 +47,6 @@ function open(index: number) {
               :thumbnail="galleryThumbnail(item)"
               :priority="index < 3"
               :alt="t(item.title)"
-              :file="item.file"
               :width="720"
               :height="450"
             />
@@ -59,7 +57,7 @@ function open(index: number) {
           </span>
         </button>
       </div>
-      <p class="note"><span>{{ t('themes.footnote') }}</span> <a :href="DOCS" target="_blank" rel="noopener noreferrer">{{ t('themes.sources') }} <ArrowUpRight :size="13" /></a></p>
+      <p class="note"><span>{{ t('themes.footnote') }}</span> <a href="#gallery" @click.prevent="jumpTo('gallery')">{{ t('footer.top') }} <ArrowUp :size="13" /></a></p>
     </div>
   </section>
 </template>
@@ -75,9 +73,11 @@ function open(index: number) {
 .filters button[aria-pressed="true"] { color: var(--accent-text); border-color: var(--accent); background: var(--accent-soft); }
 .filters span { color: var(--text-tertiary); font-variant-numeric: tabular-nums; font-size: 12px; }
 .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-.tile {
+.tile:nth-child(n + 7) {
   content-visibility: auto;
   contain-intrinsic-size: auto 280px;
+}
+.tile {
   border: 1px solid var(--border); border-radius: 12px; background: var(--bg-elevated);
   padding: 8px; cursor: zoom-in;
   transition: border-color 0.2s var(--ease), transform 0.2s var(--ease);

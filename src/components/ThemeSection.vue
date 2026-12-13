@@ -1,13 +1,13 @@
 <script setup lang="ts">
-import { ArrowUpRight } from 'lucide-vue-next'
-import { DOCS, SKINS, picture, themes } from '../data'
+import { ArrowDown, ArrowUpRight } from 'lucide-vue-next'
+import { SKINS, galleryThumbnail, picture, themes } from '../data'
 import { useSite } from '../composables/useSite'
 import SiteImage from './SiteImage.vue'
 
-const { t, openImage } = useSite()
+const { t, openImage, jumpTo } = useSite()
 
 function open(item: (typeof themes)[number]) {
-  openImage({ src: picture(item), title: t(item.title), file: item.file })
+  openImage({ src: picture(item), thumbnail: galleryThumbnail(item), title: t(item.title) })
 }
 </script>
 
@@ -32,7 +32,7 @@ function open(item: (typeof themes)[number]) {
           @click="open(item)"
         >
           <div class="device media">
-            <SiteImage :src="picture(item)" :alt="t(item.title)" :file="item.file" />
+            <SiteImage :src="picture(item)" :thumbnail="galleryThumbnail(item)" :alt="t(item.title)" />
           </div>
           <span class="info">
             <small>{{ t(item.label) }}</small>
@@ -41,7 +41,7 @@ function open(item: (typeof themes)[number]) {
           </span>
         </button>
       </div>
-      <p class="note"><span>{{ t('themes.footnote') }}</span> <a :href="DOCS" target="_blank" rel="noopener noreferrer">{{ t('themes.sources') }} <ArrowUpRight :size="13" /></a></p>
+      <p class="note"><span>{{ t('themes.footnote') }}</span> <a href="#gallery" @click.prevent="jumpTo('gallery')">{{ t('nav.gallery') }} <ArrowDown :size="13" /></a></p>
     </div>
   </section>
 </template>

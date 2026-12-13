@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { picture, screenshots, gallery, themes, SKINS } from '../data'
+import { galleryThumbnail, picture, screenshots, gallery, themes, SKINS } from '../data'
 import type { MessageKey } from '../i18n'
 import { useSite } from '../composables/useSite'
 import SiteImage from './SiteImage.vue'
@@ -27,8 +27,8 @@ const nativeShot = galleryItem('功能界面--经典主题--工具Harness-2.webp
 const git = galleryItem('功能界面--经典主题--Git.webp')
 const theme = themes[0]
 
-function open(item: { file: string; local: string; title: MessageKey }) {
-  openImage({ src: picture(item), title: t(item.title), file: item.file })
+function open(item: { local: string; title: MessageKey }) {
+  openImage({ src: picture(item), thumbnail: galleryThumbnail(item), title: t(item.title) })
 }
 </script>
 
@@ -67,14 +67,14 @@ function open(item: { file: string; local: string; title: MessageKey }) {
             <p>{{ t(workspace.description) }}</p>
           </div>
           <button class="shot-button" type="button" :aria-label="t('showcase.enlargeLabel')" @click="open(workspace)">
-            <div class="device media"><SiteImage :src="picture(workspace)" :alt="t(workspace.title)" :file="workspace.file" /></div>
+            <div class="device media"><SiteImage :src="picture(workspace)" :alt="t(workspace.title)" :thumbnail="galleryThumbnail(workspace)" /></div>
           </button>
         </article>
 
         <div class="pair uneven">
           <article class="card stack">
             <button class="shot-button" type="button" :aria-label="t('showcase.enlargeLabel')" @click="open(nativeShot)">
-              <div class="device media inset"><SiteImage :src="picture(nativeShot)" :alt="t(nativeShot.title)" :file="nativeShot.file" /></div>
+              <div class="device media inset"><SiteImage :src="picture(nativeShot)" :alt="t(nativeShot.title)" :thumbnail="galleryThumbnail(nativeShot)" /></div>
             </button>
             <div class="copy">
               <p class="kicker">{{ t('capabilities.runtime') }}</p>
@@ -89,7 +89,7 @@ function open(item: { file: string; local: string; title: MessageKey }) {
           </article>
           <article class="card stack">
             <button class="shot-button bleed" type="button" :aria-label="t('showcase.enlargeLabel')" @click="open(agents)">
-              <span class="media"><SiteImage :src="picture(agents)" :alt="t(agents.title)" :file="agents.file" /></span>
+              <span class="media"><SiteImage :src="picture(agents)" :alt="t(agents.title)" :thumbnail="galleryThumbnail(agents)" /></span>
             </button>
             <div class="copy">
               <p class="kicker">{{ t(agents.category) }}</p>
@@ -102,7 +102,7 @@ function open(item: { file: string; local: string; title: MessageKey }) {
         <div class="pair">
           <article class="card stack">
             <button class="shot-button" type="button" :aria-label="t('showcase.enlargeLabel')" @click="open(models)">
-              <div class="device media inset"><SiteImage :src="picture(models)" :alt="t(models.title)" :file="models.file" /></div>
+              <div class="device media inset"><SiteImage :src="picture(models)" :alt="t(models.title)" :thumbnail="galleryThumbnail(models)" /></div>
             </button>
             <div class="copy">
               <p class="kicker">{{ t(models.category) }}</p>
@@ -112,7 +112,7 @@ function open(item: { file: string; local: string; title: MessageKey }) {
           </article>
           <article class="card stack">
             <button class="shot-button bleed" type="button" :aria-label="t('showcase.enlargeLabel')" @click="open(git)">
-              <span class="media"><SiteImage :src="picture(git)" :alt="t(git.title)" :file="git.file" /></span>
+              <span class="media"><SiteImage :src="picture(git)" :alt="t(git.title)" :thumbnail="galleryThumbnail(git)" /></span>
             </button>
             <div class="copy">
               <p class="kicker">{{ t('capabilities.development') }}</p>
@@ -129,14 +129,14 @@ function open(item: { file: string; local: string; title: MessageKey }) {
             <p>{{ t('capabilities.historyDescription') }}</p>
           </div>
           <button class="shot-button" type="button" :aria-label="t('showcase.enlargeLabel')" @click="open(history)">
-            <div class="device media"><SiteImage :src="picture(history)" :alt="t(history.title)" :file="history.file" /></div>
+            <div class="device media"><SiteImage :src="picture(history)" :alt="t(history.title)" :thumbnail="galleryThumbnail(history)" /></div>
           </button>
         </article>
 
         <div class="pair uneven flip-row">
           <article class="card stack">
             <button class="shot-button bleed" type="button" :aria-label="t('showcase.enlargeLabel')" @click="open(mcp)">
-              <span class="media"><SiteImage :src="picture(mcp)" :alt="t(mcp.title)" :file="mcp.file" /></span>
+              <span class="media"><SiteImage :src="picture(mcp)" :alt="t(mcp.title)" :thumbnail="galleryThumbnail(mcp)" /></span>
             </button>
             <div class="copy">
               <p class="kicker">{{ t(mcp.category) }}</p>
@@ -146,7 +146,7 @@ function open(item: { file: string; local: string; title: MessageKey }) {
           </article>
           <article class="card stack">
             <button class="shot-button" type="button" :aria-label="t('showcase.enlargeLabel')" @click="open(harness)">
-              <div class="device media inset"><SiteImage :src="picture(harness)" :alt="t(harness.title)" :file="harness.file" /></div>
+              <div class="device media inset"><SiteImage :src="picture(harness)" :alt="t(harness.title)" :thumbnail="galleryThumbnail(harness)" /></div>
             </button>
             <div class="copy">
               <p class="kicker">{{ t(harness.category) }}</p>
@@ -163,7 +163,7 @@ function open(item: { file: string; local: string; title: MessageKey }) {
 
         <article class="card wide theme">
           <button class="shot-button" type="button" :aria-label="t('showcase.enlargeLabel')" @click="open(theme)">
-            <div class="device media"><SiteImage :src="picture(theme)" :alt="t(theme.title)" :file="theme.file" /></div>
+            <div class="device media"><SiteImage :src="picture(theme)" :alt="t(theme.title)" :thumbnail="galleryThumbnail(theme)" /></div>
           </button>
           <div class="copy">
             <p class="kicker">{{ t('themes.ming') }}</p>

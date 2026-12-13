@@ -20,12 +20,8 @@ const lineup: { key: string; src: string; item: typeof workspace; title: Message
   { key: 'desktop', src: media('assets/mockups/desktop.webp'), item: byKey('subagents'), title: byKey('subagents').title },
 ]
 
-function frameOf(item: { file: string; local: string; title: MessageKey }) {
-  return { src: picture(item), title: t(item.title), file: item.file }
-}
-
-function enlarge(item: { file: string; local: string; title: MessageKey }) {
-  openImage(frameOf(item))
+function enlarge(item: (typeof screenshots)[number]) {
+  openImage({ src: picture(item), title: t(item.title) })
 }
 </script>
 
@@ -57,13 +53,13 @@ function enlarge(item: { file: string; local: string; title: MessageKey }) {
     <div class="studio">
       <div class="container-wide">
         <button class="shot-button" type="button" :aria-label="t('hero.enlarge')" @click="enlarge(workspace)">
-          <img class="mock" :src="media('assets/mockups/workspace.webp')" :alt="t(workspace.title)" width="1400" height="900" />
+          <img class="mock" :src="media('assets/mockups/workspace.webp')" :alt="t(workspace.title)" width="1400" height="900" fetchpriority="high" />
         </button>
       </div>
       <div class="container trio">
         <figure v-for="shot in lineup" :key="shot.key">
           <button class="shot-button" type="button" :aria-label="t('showcase.enlargeLabel')" @click="enlarge(shot.item)">
-            <img class="mock" :src="shot.src" :alt="t(shot.title)" width="1400" height="900" loading="lazy" />
+            <img class="mock" :src="shot.src" :alt="t(shot.title)" width="720" height="463" loading="lazy" decoding="async" />
           </button>
           <figcaption>{{ t(shot.title) }}</figcaption>
         </figure>

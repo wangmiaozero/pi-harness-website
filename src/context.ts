@@ -6,7 +6,6 @@ export interface MediaFrame {
   src: string
   thumbnail?: string
   title: string
-  file: string
 }
 
 export interface LightboxState extends MediaFrame {

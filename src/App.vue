@@ -22,7 +22,7 @@ const lightbox = ref<LightboxState | null>(null)
 
 function openImage(frame: MediaFrame, frames?: MediaFrame[]) {
   const list = frames?.length ? frames : [frame]
-  const index = list.findIndex(item => item.src === frame.src && item.file === frame.file)
+  const index = list.findIndex(item => item.src === frame.src)
   const current = list[index === -1 ? 0 : index] ?? frame
   lightbox.value = { ...current, frames: list, index: index === -1 ? 0 : index }
 }
@@ -74,7 +74,7 @@ onUnmounted(() => revealObserver?.disconnect())
 </script>
 
 <template>
-  <div class="site" :style="{ '--image-fallback': JSON.stringify(t('images.source')) }">
+  <div class="site" :style="{ '--image-fallback': JSON.stringify(t('image.unavailable')) }">
     <div :inert="lightbox ? true : undefined">
       <a class="skip" href="#top" @click.prevent="jumpTo('top')">{{ t('a11y.skip') }}</a>
       <SiteHeader />

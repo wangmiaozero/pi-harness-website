@@ -1,11 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
-  <rect width="1200" height="630" fill="#f4f4f2"/>
-  <rect x="80" y="78" width="56" height="56" rx="14" fill="#141416"/>
-  <path fill="#f4f4f2" d="M94 96h28v4H94zm5 4h4v18h-4zm13 0h4v18h-4z"/>
-  <text x="152" y="116" fill="#141416" font-family="Inter, Arial, sans-serif" font-size="28" font-weight="600">Pi-Harness</text>
-  <rect x="80" y="168" width="48" height="3" fill="#4f46e5"/>
-  <text x="80" y="280" fill="#141416" font-family="Inter, Arial, sans-serif" font-size="68" font-weight="600">Beyond the chat.</text>
-  <text x="80" y="364" fill="#3c3c40" font-family="Inter, Arial, sans-serif" font-size="68" font-weight="600">Take control of</text>
-  <text x="80" y="448" fill="#3c3c40" font-family="Inter, Arial, sans-serif" font-size="68" font-weight="600">every agent run.</text>
-  <text x="80" y="540" fill="#5c5c64" font-family="Inter, Arial, sans-serif" font-size="24">Native Pi for macOS, Windows, and Linux.</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" font-family="Inter,Arial,sans-serif">
+<rect width="1200" height="630" fill="#f4f4f2"/>
+<rect x="80" y="78" width="56" height="56" rx="14" fill="#141416"/>
+<path fill="#f4f4f2" d="M94 96h28v4H94zm5 4h4v18h-4zm13 0h4v18h-4z"/>
+<text x="152" y="116" fill="#141416" font-size="28" font-weight="600">Pi-Harness</text>
+<rect x="80" y="168" width="48" height="3" fill="#4f46e5"/>
+<g font-size="68" font-weight="600">
+<text x="80" y="280" fill="#141416">Beyond the chat.</text>
+<text x="80" y="364" fill="#3c3c40">Take control of</text>
+<text x="80" y="448" fill="#3c3c40">every agent run.</text>
+</g>
+<text x="80" y="540" fill="#5c5c64" font-size="24">Native Pi for macOS, Windows, and Linux.</text>
 </svg>

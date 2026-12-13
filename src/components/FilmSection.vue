@@ -56,7 +56,7 @@ function onKey(event: KeyboardEvent) {
           @click="jump(index)"
         >
           <span class="poster">
-            <img :src="media(item.poster)" :alt="t(item.title)" width="1600" height="1039" loading="lazy" />
+            <img :src="media(`videos/thumbs/${item.key}.webp`)" :alt="t(item.title)" width="544" height="353" loading="lazy" decoding="async" />
             <span class="play" aria-hidden="true"><Play :size="16" /></span>
           </span>
           <span class="meta">

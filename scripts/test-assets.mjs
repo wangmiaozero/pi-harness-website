@@ -1,12 +1,12 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { readFileSync, readdirSync, existsSync } from 'node:fs'
+import { readFileSync, readdirSync } from 'node:fs'
 import sharp from 'sharp'
+import { films, gallery, screenshots, themes } from '../src/data.ts'
 
 const root = new URL('../', import.meta.url)
-const data = readFileSync(new URL('src/data.ts', root), 'utf8')
-const gallery = data.slice(data.indexOf('export const gallery:'))
-const galleryFiles = [...gallery.matchAll(/file: '([^']+)'/g)].map(match => match[1])
+const read = path => readFileSync(new URL(path, root))
+
 function images(dir) {
   return readdirSync(new URL(dir, root), { withFileTypes: true }).flatMap(entry => {
     const file = `${dir}/${entry.name}`
@@ -14,26 +14,43 @@ function images(dir) {
   })
 }
 
+async function checkRender(source, output, maxWidth) {
+  const bytes = read(`public/${output}`)
+  const { format, width } = await sharp(bytes).metadata()
+  assert.equal(format, 'webp', output)
+  assert.equal(width, Math.min(maxWidth, (await sharp(source).metadata()).width), output)
+  assert.ok(bytes.length < source.length, `expected a smaller render: ${output}`)
+  return bytes
+}
+
 test('gallery covers every product screenshot and theme exactly once', () => {
-  assert.equal(new Set(galleryFiles).size, galleryFiles.length, 'duplicate gallery image')
-  const screenshots = [...images('assets/docs/功能界面'), ...images('assets/docs/主题展示')]
-  assert.deepEqual([...galleryFiles].sort(), screenshots.sort())
+  const files = gallery.map(item => item.file)
+  assert.equal(new Set(files).size, files.length, 'duplicate gallery image')
+  const originals = [...images('assets/docs/功能界面'), ...images('assets/docs/主题展示')]
+  assert.deepEqual(files.sort(), originals.sort())
 })
 
-test('all gallery, showcase and theme images have sources and optimized renders', () => {
-  for (const [, file, local] of data.matchAll(/file: '([^']+)', local: '([^']+)'/g)) {
-    assert.ok(existsSync(new URL(`assets/${file}`, root)), `missing source: ${file}`)
-    assert.ok(existsSync(new URL(`public/assets/${local}`, root)), `missing render: ${local}`)
+test('the showcase and themes reuse the corresponding gallery renders', () => {
+  const byFile = new Map(gallery.map(item => [item.file, item.local]))
+  for (const { file, local } of [...screenshots, ...themes]) {
+    assert.equal(local, byFile.get(file), file)
   }
 })
 
-test('every gallery card has a smaller WebP thumbnail for the grid', async () => {
-  for (const [, local] of gallery.matchAll(/local: '([^']+)'/g)) {
-    const full = readFileSync(new URL(`public/assets/${local}`, root))
-    const thumb = readFileSync(new URL(`public/assets/thumbs/${local}`, root))
-    const { format, width } = await sharp(thumb).metadata()
-    assert.equal(format, 'webp', local)
-    assert.equal(width, Math.min(720, (await sharp(full).metadata()).width), local)
-    assert.ok(thumb.length < full.length, `thumbnail is not smaller: ${local}`)
+test('each local screenshot has a compressed preview and a smaller thumbnail', async () => {
+  for (const { file, local } of gallery) {
+    const full = await checkRender(read(`assets/${file}`), `assets/${local}`, 1600)
+    await checkRender(full, `assets/thumbs/${local}`, 720)
+  }
+})
+
+test('hero images and video posters use compressed local renders', async () => {
+  for (const name of readdirSync(new URL('assets/mockups/', root))) {
+    if (!name.endsWith('.webp')) continue
+    await checkRender(read(`assets/mockups/${name}`), `assets/mockups/${name}`, name === 'workspace.webp' ? 1400 : 720)
+  }
+  for (const { key, poster } of films) {
+    const full = await checkRender(read(`assets/posters/${key}.jpg`), poster, 1200)
+    await checkRender(full, `videos/thumbs/${key}.webp`, 544)
   }
 })

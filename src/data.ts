@@ -1,63 +1,58 @@
 import type { MessageKey } from './i18n'
 
-// Every screenshot below is from the project's own docs/ tree.
 export const REPO = 'https://github.com/wangmiaozero/pi-harness'
 export const RELEASES = `${REPO}/releases`
 export const DOCS = `${REPO}/tree/main/docs`
 export const COMMUNITY = `${REPO}/blob/main/README.zh-CN.md#社区`
 export const SDK = `${REPO}/tree/main/docs/plugins`
 export const SKINS = 'https://github.com/wangmiaozero/pi-harness-skin-starter'
-const RAW = 'https://raw.githubusercontent.com/wangmiaozero/pi-harness/main/'
-const LOCAL = import.meta.env.VITE_LOCAL_ASSETS !== 'false'
 
 export const screenshots = [
-  { key: 'workspace', category: 'screenshots.workspace.label', file: 'docs/功能界面/经典主题/工作区.png', local: 'workspace.webp', label: '01', title: 'screenshots.workspace.title', description: 'screenshots.workspace.description' },
-  { key: 'images', category: 'screenshots.images.label', file: 'docs/功能界面/经典主题/图像-热门.png', local: 'images.webp', label: '02', title: 'screenshots.images.title', description: 'screenshots.images.description' },
-  { key: 'harness', category: 'screenshots.harness.label', file: 'docs/功能界面/经典主题/工具Harness-1.png', local: 'harness.webp', label: '03', title: 'screenshots.harness.title', description: 'screenshots.harness.description' },
-  { key: 'agents', category: 'screenshots.agents.label', file: 'docs/功能界面/经典主题/多智能体-团队.png', local: 'agents.webp', label: '04', title: 'screenshots.agents.title', description: 'screenshots.agents.description' },
-  { key: 'architecture', category: 'screenshots.architecture.label', file: 'docs/功能界面/经典主题/项目架构-1.png', local: 'architecture.webp', label: '05', title: 'screenshots.architecture.title', description: 'screenshots.architecture.description' },
-  { key: 'models', category: 'screenshots.models.label', file: 'docs/功能界面/经典主题/Provider与模型-1.png', local: 'models.webp', label: '06', title: 'screenshots.models.title', description: 'screenshots.models.description' },
-  { key: 'chatgpt', category: 'screenshots.chatgpt.label', file: 'docs/功能界面/经典主题/ChatGPT授权.png', local: 'chatgpt-sign-in.webp', label: '07', title: 'screenshots.chatgpt.title', description: 'screenshots.chatgpt.description' },
-  { key: 'freeModels', category: 'screenshots.freeModels.label', file: 'docs/功能界面/经典主题/免费模型.png', local: 'free-models.webp', label: '08', title: 'screenshots.freeModels.title', description: 'screenshots.freeModels.description' },
-  { key: 'capabilities', category: 'screenshots.capabilities.label', file: 'docs/功能界面/经典主题/能力中心-1.png', local: 'capabilities.webp', label: '09', title: 'screenshots.capabilities.title', description: 'screenshots.capabilities.description' },
-  { key: 'voice', category: 'screenshots.voice.label', file: 'docs/功能界面/经典主题/实时语音.png', local: 'voice.webp', label: '10', title: 'screenshots.voice.title', description: 'screenshots.voice.description' },
-  { key: 'mcp', category: 'screenshots.mcp.label', file: 'docs/功能界面/经典主题/MCP市场.png', local: 'mcp.webp', label: '11', title: 'screenshots.mcp.title', description: 'screenshots.mcp.description' },
-  { key: 'subagents', category: 'screenshots.subagents.label', file: 'docs/功能界面/经典主题/子智能体.png', local: 'subagents.webp', label: '12', title: 'screenshots.subagents.title', description: 'screenshots.subagents.description' },
-  { key: 'remoteHosts', category: 'screenshots.remoteHosts.label', file: 'docs/功能界面/经典主题/远程主机.png', local: 'remote-hosts.webp', label: '13', title: 'screenshots.remoteHosts.title', description: 'screenshots.remoteHosts.description' },
-  { key: 'history', category: 'screenshots.history.label', file: 'docs/功能界面/经典主题/会话历史.png', local: 'history.webp', label: '14', title: 'screenshots.history.title', description: 'screenshots.history.description' },
-  { key: 'editor', category: 'screenshots.editor.label', file: 'docs/功能界面/经典主题/代码编辑.png', local: 'editor.webp', label: '15', title: 'screenshots.editor.title', description: 'screenshots.editor.description' },
-  { key: 'companion', category: 'screenshots.companion.label', file: 'docs/功能界面/经典主题/桌宠设置.png', local: 'companion.webp', label: '16', title: 'screenshots.companion.title', description: 'screenshots.companion.description' },
+  { key: 'workspace', category: 'screenshots.workspace.label', file: 'docs/功能界面/经典主题/工作区.png', local: '功能界面--经典主题--工作区.webp', label: '01', title: 'screenshots.workspace.title', description: 'screenshots.workspace.description' },
+  { key: 'images', category: 'screenshots.images.label', file: 'docs/功能界面/经典主题/图像-热门.png', local: '功能界面--经典主题--图像-热门.webp', label: '02', title: 'screenshots.images.title', description: 'screenshots.images.description' },
+  { key: 'harness', category: 'screenshots.harness.label', file: 'docs/功能界面/经典主题/工具Harness-1.png', local: '功能界面--经典主题--工具Harness-1.webp', label: '03', title: 'screenshots.harness.title', description: 'screenshots.harness.description' },
+  { key: 'agents', category: 'screenshots.agents.label', file: 'docs/功能界面/经典主题/多智能体-团队.png', local: '功能界面--经典主题--多智能体-团队.webp', label: '04', title: 'screenshots.agents.title', description: 'screenshots.agents.description' },
+  { key: 'architecture', category: 'screenshots.architecture.label', file: 'docs/功能界面/经典主题/项目架构-1.png', local: '功能界面--经典主题--项目架构-1.webp', label: '05', title: 'screenshots.architecture.title', description: 'screenshots.architecture.description' },
+  { key: 'models', category: 'screenshots.models.label', file: 'docs/功能界面/经典主题/Provider与模型-1.png', local: '功能界面--经典主题--Provider与模型-1.webp', label: '06', title: 'screenshots.models.title', description: 'screenshots.models.description' },
+  { key: 'chatgpt', category: 'screenshots.chatgpt.label', file: 'docs/功能界面/经典主题/ChatGPT授权.png', local: '功能界面--经典主题--ChatGPT授权.webp', label: '07', title: 'screenshots.chatgpt.title', description: 'screenshots.chatgpt.description' },
+  { key: 'freeModels', category: 'screenshots.freeModels.label', file: 'docs/功能界面/经典主题/免费模型.png', local: '功能界面--经典主题--免费模型.webp', label: '08', title: 'screenshots.freeModels.title', description: 'screenshots.freeModels.description' },
+  { key: 'capabilities', category: 'screenshots.capabilities.label', file: 'docs/功能界面/经典主题/能力中心-1.png', local: '功能界面--经典主题--能力中心-1.webp', label: '09', title: 'screenshots.capabilities.title', description: 'screenshots.capabilities.description' },
+  { key: 'voice', category: 'screenshots.voice.label', file: 'docs/功能界面/经典主题/实时语音.png', local: '功能界面--经典主题--实时语音.webp', label: '10', title: 'screenshots.voice.title', description: 'screenshots.voice.description' },
+  { key: 'mcp', category: 'screenshots.mcp.label', file: 'docs/功能界面/经典主题/MCP市场.png', local: '功能界面--经典主题--MCP市场.webp', label: '11', title: 'screenshots.mcp.title', description: 'screenshots.mcp.description' },
+  { key: 'subagents', category: 'screenshots.subagents.label', file: 'docs/功能界面/经典主题/子智能体.png', local: '功能界面--经典主题--子智能体.webp', label: '12', title: 'screenshots.subagents.title', description: 'screenshots.subagents.description' },
+  { key: 'remoteHosts', category: 'screenshots.remoteHosts.label', file: 'docs/功能界面/经典主题/远程主机.png', local: '功能界面--经典主题--远程主机.webp', label: '13', title: 'screenshots.remoteHosts.title', description: 'screenshots.remoteHosts.description' },
+  { key: 'history', category: 'screenshots.history.label', file: 'docs/功能界面/经典主题/会话历史.png', local: '功能界面--经典主题--会话历史.webp', label: '14', title: 'screenshots.history.title', description: 'screenshots.history.description' },
+  { key: 'editor', category: 'screenshots.editor.label', file: 'docs/功能界面/经典主题/代码编辑.png', local: '功能界面--经典主题--代码编辑.webp', label: '15', title: 'screenshots.editor.title', description: 'screenshots.editor.description' },
+  { key: 'companion', category: 'screenshots.companion.label', file: 'docs/功能界面/经典主题/桌宠设置.png', local: '功能界面--经典主题--桌宠设置.webp', label: '16', title: 'screenshots.companion.title', description: 'screenshots.companion.description' },
 ] as const satisfies readonly { key: string; file: string; local: string; title: MessageKey; description: MessageKey; label: string; category: MessageKey }[]
 
 export const themes = [
-  { key: 'ming', label: 'themes.ming', file: 'docs/主题展示/大明/月城书姬.png', local: 'theme-ming.webp', title: 'skins.ming.title', description: 'skins.ming.description' },
-  { key: 'christmas', label: 'themes.christmas', file: 'docs/主题展示/圣诞/圣诞雪人.png', local: 'theme-christmas.webp', title: 'skins.christmas.title', description: 'skins.christmas.description' },
-  { key: 'starship', label: 'themes.starship', file: 'docs/主题展示/星舰/霜星领航.png', local: 'theme-starship.webp', title: 'skins.starship.title', description: 'skins.starship.description' },
-  { key: 'liquid', label: 'themes.macos', file: 'docs/主题展示/经典主题/macos27.png', local: 'theme-liquid.webp', title: 'skins.liquid.title', description: 'skins.liquid.description' },
+  { key: 'ming', label: 'themes.ming', file: 'docs/主题展示/大明/月城书姬.png', local: '主题展示--大明--月城书姬.webp', title: 'skins.ming.title', description: 'skins.ming.description' },
+  { key: 'christmas', label: 'themes.christmas', file: 'docs/主题展示/圣诞/圣诞雪人.png', local: '主题展示--圣诞--圣诞雪人.webp', title: 'skins.christmas.title', description: 'skins.christmas.description' },
+  { key: 'starship', label: 'themes.starship', file: 'docs/主题展示/星舰/霜星领航.png', local: '主题展示--星舰--霜星领航.webp', title: 'skins.starship.title', description: 'skins.starship.description' },
+  { key: 'liquid', label: 'themes.macos', file: 'docs/主题展示/经典主题/macos27.png', local: '主题展示--经典主题--macos27.webp', title: 'skins.liquid.title', description: 'skins.liquid.description' },
 ] as const satisfies readonly { key: string; label: MessageKey; file: string; local: string; title: MessageKey; description: MessageKey }[]
 
 export const films = [
-  { key: 'welcome', file: 'videos/welcome.mp4', poster: 'videos/welcome.jpg', duration: '00:11', title: 'films.welcome.title', description: 'films.welcome.description' },
-  { key: 'work-mode', file: 'videos/work-mode.mp4', poster: 'videos/work-mode.jpg', duration: '00:13', title: 'films.workMode.title', description: 'films.workMode.description' },
-  { key: 'startup', file: 'videos/startup.mp4', poster: 'videos/startup.jpg', duration: '00:33', title: 'films.startup.title', description: 'films.startup.description' },
-  { key: 'work-mode-full', file: 'videos/work-mode-full.mp4', poster: 'videos/work-mode-full.jpg', duration: '00:34', title: 'films.workModeFull.title', description: 'films.workModeFull.description' },
+  { key: 'welcome', file: 'videos/welcome.mp4', poster: 'videos/welcome.webp', duration: '00:11', title: 'films.welcome.title', description: 'films.welcome.description' },
+  { key: 'work-mode', file: 'videos/work-mode.mp4', poster: 'videos/work-mode.webp', duration: '00:13', title: 'films.workMode.title', description: 'films.workMode.description' },
+  { key: 'startup', file: 'videos/startup.mp4', poster: 'videos/startup.webp', duration: '00:33', title: 'films.startup.title', description: 'films.startup.description' },
+  { key: 'work-mode-full', file: 'videos/work-mode-full.mp4', poster: 'videos/work-mode-full.webp', duration: '00:34', title: 'films.workModeFull.title', description: 'films.workModeFull.description' },
 ] as const satisfies readonly { key: string; file: string; poster: string; duration: string; title: MessageKey; description: MessageKey }[]
 
-export function picture(item: { file: string; local: string }) {
-  return LOCAL ? `${import.meta.env.BASE_URL}assets/${item.local}` : `${RAW}${item.file.split('/').map(encodeURIComponent).join('/')}`
-}
 export function media(path: string) {
   return `${import.meta.env.BASE_URL}${path}`
 }
-export function fallbackPicture(item: { file: string }) {
-  return `${RAW}${item.file.split('/').map(encodeURIComponent).join('/')}`
+
+export function picture(item: { local: string }) {
+  return media(`assets/${item.local}`)
 }
 
 export type GalleryCategory = 'classic' | 'images' | 'ming' | 'standard' | 'themes'
 export interface GalleryItem { category: GalleryCategory; file: string; local: string; title: MessageKey }
 
-export function galleryThumbnail(item: GalleryItem) {
-  return LOCAL ? media(`assets/thumbs/${item.local}`) : undefined
+export function galleryThumbnail(item: { local: string }) {
+  return media(`assets/thumbs/${item.local}`)
 }
 
 // Product screenshots and theme images from the project's docs directory.

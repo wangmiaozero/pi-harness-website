@@ -4,7 +4,7 @@
 
 **项目仓库：** <https://github.com/wangmiaozero/pi-harness>
 
-**截图来源：** <https://github.com/wangmiaozero/pi-harness/tree/main/docs>
+**截图原件**保存在 [assets/docs/](assets/docs/)。
 
 ## 1. 直接运行
 
@@ -32,17 +32,15 @@ pnpm dev
 - 完整图库收录 `功能界面/` 和 `主题展示/` 下的 66 张截图与主题预览。其中 9 张「图像」截图展示了模板、参考图、创作模式、标注和版本切换等功能。
 - `assets/` 和 `社区/` 下的 11 份品牌、赞助和社区图片只保留原图，不加入产品图库。
 
-页面使用的 **20 张精选图片**与 **66 张图库图片**已转换为 WebP，存放于 `public/assets/`。网站默认加载这些本地文件，可直接预览或构建，无需下载图片或设置环境变量。
+网站只加载本项目内的图片。**20 张精选图片**和完整图库共用同一套 WebP，卡片使用缩略图，点击放大后加载清晰大图。首页展示图和视频封面的原件分别位于 `assets/mockups/` 和 `assets/posters/`。
 
-更新 `assets/docs/` 中的原图后，执行以下命令重新生成页面素材：
+更新原图后，执行以下命令重新生成页面素材。
 
 ```bash
 npm run assets:sync
 ```
 
-同步脚本优先读取项目内的原图，仅在对应文件缺失时从 GitHub 下载。脚本不会覆盖 `.env.local`。
-
-如需使用在线原图，可在 `.env.local` 中设置 `VITE_LOCAL_ASSETS=false` 并重启开发服务器。图片加载失败时会显示占位效果，并提供截图仓库入口。
+素材生成全程离线。新增截图时，将原件放入 `assets/docs/` 并更新 `src/data.ts` 中的图库索引。可运行 `pnpm test` 检查原件和压缩图是否齐全。
 
 ## 3. 页面模块
 
@@ -75,8 +73,8 @@ Plugin SDK v1.0.0 自 Pi-Harness v2.2.6 起提供；Agent Settings 自 v2.2.10 �
 - **颜色/排版/布局**：`src/style.css`
 - **页面结构及交互**：`src/App.vue`
 - **截图索引/官方入口**：`src/data.ts`
-- **原始图片素材**：`assets/docs/`
-- **页面 WebP 素材**：`public/assets/`
+- **原始图片素材**：`assets/docs/`、`assets/mockups/`、`assets/posters/`
+- **页面 WebP 素材**：`public/assets/`、`public/videos/`
 - **本地素材同步清单**：`scripts/sync-assets.mjs`
 - **网页标题、SEO**：`index.html`
 - **站点社交封面、图标**：`public/og-cover.svg`、`public/favicon.svg`
