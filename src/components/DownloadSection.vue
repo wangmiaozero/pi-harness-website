@@ -67,10 +67,10 @@ h2 { margin: 0 0 16px; font-size: clamp(2.1rem, 4vw, 3.3rem); letter-spacing: -0
 .release { display: flex; flex-wrap: wrap; gap: 8px 14px; color: var(--text); font-size: 13px; }
 .card {
   background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 16px;
-  padding: 22px; box-shadow: var(--shadow-md);
+  padding: 22px; box-shadow: var(--shadow-md); container-type: inline-size;
 }
 .card-top, .links { display: flex; justify-content: space-between; gap: 12px; color: var(--text-tertiary); font-size: 12px; font-weight: 500; }
-.platforms { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 16px 0; }
+.platforms { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 16px 0; }
 .platforms button {
   display: flex; align-items: center; gap: 10px; min-height: 64px; padding: 10px 12px;
   text-align: left; border-radius: 10px; border: 1px solid var(--border); background: var(--bg); color: var(--text);
@@ -87,6 +87,8 @@ h2 { margin: 0 0 16px; font-size: clamp(2.1rem, 4vw, 3.3rem); letter-spacing: -0
 .caveat { margin: 14px 0 0; color: var(--text-tertiary); font-size: 12px; line-height: 1.6; }
 @media (max-width: 800px) {
   .layout { grid-template-columns: 1fr; gap: 24px; }
+}
+@container (max-width: 490px) {
   .platforms { grid-template-columns: 1fr; }
 }
 </style>

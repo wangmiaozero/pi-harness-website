@@ -1,14 +1,13 @@
 import { computed, onMounted, ref } from 'vue'
 import { RELEASES } from '../data'
 
-export type PlatformKey = 'mac-arm' | 'mac-intel' | 'windows' | 'linux'
+export type PlatformKey = 'mac-arm' | 'windows' | 'linux'
 
 interface Asset { name: string; browser_download_url: string }
 interface GithubRelease { tag_name: string; assets: Asset[] }
 
 export const platforms: { key: PlatformKey; name: string; sub: string }[] = [
   { key: 'mac-arm', name: 'macOS', sub: 'Apple Silicon' },
-  { key: 'mac-intel', name: 'macOS', sub: 'Intel' },
   { key: 'windows', name: 'Windows', sub: 'x64' },
   { key: 'linux', name: 'Linux', sub: 'x64' },
 ]
@@ -21,7 +20,6 @@ let booted = false
 function assetFor(key: PlatformKey, assets: Asset[]) {
   const allowed = assets.filter(asset => !/nomascot|blockmap|\.sig$|checksum/i.test(asset.name))
   if (key === 'mac-arm') return allowed.find(asset => /arm64\.dmg$/i.test(asset.name))
-  if (key === 'mac-intel') return allowed.find(asset => /\.dmg$/i.test(asset.name) && !/arm64/i.test(asset.name))
   if (key === 'windows') return allowed.find(asset => /Setup.*\.exe$/i.test(asset.name))
   return allowed.find(asset => /\.AppImage$/i.test(asset.name))
 }

@@ -54,7 +54,7 @@ npm run assets:sync
 | 主题图库 | 大明 / 圣诞之夜 / 星舰 / macOS 27 的四张实机截图 |
 | 完整图库 | `docs/` 中的 66 张产品截图与主题预览，按经典主题 / 图像 / 大明界面 / 标准主题 / 主题展示筛选，点击放大 |
 | 架构示意 | Native Pi + Harness Control Plane 的层级关系 |
-| 下载 | macOS Apple Silicon / Intel、Windows x64、Linux x64 |
+| 下载 | macOS Apple Silicon、Windows x64、Linux x64 |
 | 社区 | GitHub、Harness Plugin SDK、Skin Starter、FAQ，以及简体中文 README 的社区联系方式 |
 
 ## 4. 下载链接说明
