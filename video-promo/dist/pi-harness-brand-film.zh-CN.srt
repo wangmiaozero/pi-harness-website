@@ -1,0 +1,68 @@
+1
+00:00:00,000 --> 00:00:03,000
+PI-HARNESS
+Beyond the Terminal
+
+2
+00:00:03,000 --> 00:00:08,000
+原生 Pi，超越终端。
+Native Pi, beyond the terminal.
+
+3
+00:00:08,000 --> 00:00:13,500
+一个工作台，连接所有工作流。
+One workspace. Every moving part.
+
+4
+00:00:13,500 --> 00:00:19,000
+对话、代码、项目文件、Git 与会话。
+Conversations, code, projects, Git, and sessions.
+
+5
+00:00:19,000 --> 00:00:25,000
+看见每一次运行，追踪每一条轨迹。
+See every run. Follow every trace.
+
+6
+00:00:25,000 --> 00:00:31,000
+Observe. Control. Orchestrate.
+每一次运行，都有迹可循。
+
+7
+00:00:31,000 --> 00:00:37,000
+从单个智能体，到高效协作团队。
+From Agent to Team.
+
+8
+00:00:37,000 --> 00:00:43,000
+任务依赖、独立 Worktree 与审查门禁。
+Task DAGs, isolated worktrees, and review gates.
+
+9
+00:00:43,000 --> 00:00:49,000
+让能力，不设边界。
+Extend Your Possibilities.
+
+10
+00:00:49,000 --> 00:00:54,000
+Skills · MCP · Extensions · Voice · Remote Hosts
+
+11
+00:00:54,000 --> 00:01:00,500
+强大，也可以很美。
+Powerful. Personal. Beautiful.
+
+12
+00:01:00,500 --> 00:01:07,000
+每一套主题，都是你的工作世界。
+Your workspace, your world.
+
+13
+00:01:07,000 --> 00:01:12,000
+不止是对话。
+Beyond conversation.
+
+14
+00:01:12,000 --> 00:01:15,000
+让 Agent 真正尽在掌控。
+Put your Agent in your hands.

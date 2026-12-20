@@ -106,7 +106,17 @@ git push
 
 更新原图后，可先运行 `npm run assets:sync` 重新生成 WebP，再构建页面。部署其他域名的根目录时，将 `vite.config.ts` 的 `base` 改为 `/`，并更新 `index.html` 的社交封面地址后重新构建。
 
-## 7. 运行限制和说明
+## 7. 品牌宣传片
+
+独立的视频工程和正式导出文件位于 [`video-promo/`](video-promo/)。工程使用官网已有的真实截图、主题素材和开机录像，包含 4K/1080P MP4、中文字幕 SRT 与高清封面。
+
+```bash
+cd video-promo
+pnpm render:all
+pnpm check
+```
+
+## 8. 运行限制和说明
 
 - 此交付物是**官网源码**，并非 Pi-Harness 桌面端本身。
 - 网站素材来自 Pi-Harness 项目 docs 目录中的既有截图，已随项目保存；内置品牌符号和简单示意图由 CSS/SVG 绘制。

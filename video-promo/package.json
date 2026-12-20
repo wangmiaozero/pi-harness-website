@@ -1,0 +1,11 @@
+{
+  "name": "pi-harness-brand-film",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "render:4k": "node src/render.mjs --preset 4k",
+    "render:1080": "node src/render.mjs --preset 1080",
+    "render:all": "node src/render.mjs --preset all",
+    "check": "node src/check.mjs"
+  }
+}
