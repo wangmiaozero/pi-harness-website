@@ -32,7 +32,7 @@ pnpm dev
 - 完整图库收录 `功能界面/` 和 `主题展示/` 下的 66 张截图与主题预览。其中 9 张「图像」截图展示了模板、参考图、创作模式、标注和版本切换等功能。
 - `assets/` 和 `社区/` 下的 11 份品牌、赞助和社区图片只保留原图，不加入产品图库。
 
-网站只加载本项目内的图片。**20 张精选图片**和完整图库共用同一套 WebP，卡片使用缩略图，点击放大后加载清晰大图。首页展示图和视频封面的原件分别位于 `assets/mockups/` 和 `assets/posters/`。
+网站只加载本项目内的图片。**20 张精选图片**和完整图库共用同一套 WebP，卡片使用缩略图，点击放大后加载清晰大图。首页展示图和视频封面的原件分别位于 `assets/mockups/` 和 `assets/posters/`。 README 主视觉位于 `assets/docs/assets/pi-harness-hero.png`，README 演示视频位于 `assets/docs/promo/pi-harness-demo.mp4`。
 
 更新原图后，执行以下命令重新生成页面素材。
 
