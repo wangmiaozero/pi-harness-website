@@ -31,6 +31,14 @@ export const themes = [
   { key: 'christmas', label: 'themes.christmas', file: 'docs/主题展示/圣诞/圣诞雪人.png', local: '主题展示--圣诞--圣诞雪人.webp', title: 'skins.christmas.title', description: 'skins.christmas.description' },
   { key: 'starship', label: 'themes.starship', file: 'docs/主题展示/星舰/霜星领航.png', local: '主题展示--星舰--霜星领航.webp', title: 'skins.starship.title', description: 'skins.starship.description' },
   { key: 'liquid', label: 'themes.macos', file: 'docs/主题展示/经典主题/macos27.png', local: '主题展示--经典主题--macos27.webp', title: 'skins.liquid.title', description: 'skins.liquid.description' },
+  { key: 'mingYongle', label: 'themes.new', file: 'docs/主题展示/新增主题/ming-yongle-sunset.jpg', local: '主题展示--新增主题--ming-yongle-sunset.webp', title: 'skins.mingYongle.title', description: 'skins.mingYongle.description' },
+  { key: 'mistyJiangnan', label: 'themes.new', file: 'docs/主题展示/新增主题/misty-jiangnan.jpg', local: '主题展示--新增主题--misty-jiangnan.webp', title: 'skins.mistyJiangnan.title', description: 'skins.mistyJiangnan.description' },
+  { key: 'rainyRetreat', label: 'themes.new', file: 'docs/主题展示/新增主题/rainy-retreat.jpg', local: '主题展示--新增主题--rainy-retreat.webp', title: 'skins.rainyRetreat.title', description: 'skins.rainyRetreat.description' },
+  { key: 'summerKonbini', label: 'themes.new', file: 'docs/主题展示/新增主题/summer-konbini.jpg', local: '主题展示--新增主题--summer-konbini.webp', title: 'skins.summerKonbini.title', description: 'skins.summerKonbini.description' },
+  { key: 'viceCitySunset', label: 'themes.new', file: 'docs/主题展示/新增主题/vice-city-sunset.jpg', local: '主题展示--新增主题--vice-city-sunset.webp', title: 'skins.viceCitySunset.title', description: 'skins.viceCitySunset.description' },
+  { key: 'wuxiaWanderingSwordsman', label: 'themes.new', file: 'docs/主题展示/新增主题/wuxia-wandering-swordsman.jpg', local: '主题展示--新增主题--wuxia-wandering-swordsman.webp', title: 'skins.wuxiaWanderingSwordsman.title', description: 'skins.wuxiaWanderingSwordsman.description' },
+  { key: 'xpClassic', label: 'themes.new', file: 'docs/主题展示/新增主题/xp-classic.jpg', local: '主题展示--新增主题--xp-classic.webp', title: 'skins.xpClassic.title', description: 'skins.xpClassic.description' },
+  { key: 'xuXiakeWandering', label: 'themes.new', file: 'docs/主题展示/新增主题/xu-xiake-wandering.jpg', local: '主题展示--新增主题--xu-xiake-wandering.webp', title: 'skins.xuXiakeWandering.title', description: 'skins.xuXiakeWandering.description' },
 ] as const satisfies readonly { key: string; label: MessageKey; file: string; local: string; title: MessageKey; description: MessageKey }[]
 
 export const films = [
@@ -123,6 +131,14 @@ export const gallery: GalleryItem[] = [
   { category: 'themes', file: 'docs/主题展示/大明/月城书姬.png', local: '主题展示--大明--月城书姬.webp', title: 'skins.ming.title' },
   { category: 'themes', file: 'docs/主题展示/星舰/霜星领航.png', local: '主题展示--星舰--霜星领航.webp', title: 'skins.starship.title' },
   { category: 'themes', file: 'docs/主题展示/圣诞/圣诞雪人.png', local: '主题展示--圣诞--圣诞雪人.webp', title: 'skins.christmas.title' },
+  { category: 'themes', file: 'docs/主题展示/新增主题/ming-yongle-sunset.jpg', local: '主题展示--新增主题--ming-yongle-sunset.webp', title: 'skins.mingYongle.title' },
+  { category: 'themes', file: 'docs/主题展示/新增主题/misty-jiangnan.jpg', local: '主题展示--新增主题--misty-jiangnan.webp', title: 'skins.mistyJiangnan.title' },
+  { category: 'themes', file: 'docs/主题展示/新增主题/rainy-retreat.jpg', local: '主题展示--新增主题--rainy-retreat.webp', title: 'skins.rainyRetreat.title' },
+  { category: 'themes', file: 'docs/主题展示/新增主题/summer-konbini.jpg', local: '主题展示--新增主题--summer-konbini.webp', title: 'skins.summerKonbini.title' },
+  { category: 'themes', file: 'docs/主题展示/新增主题/vice-city-sunset.jpg', local: '主题展示--新增主题--vice-city-sunset.webp', title: 'skins.viceCitySunset.title' },
+  { category: 'themes', file: 'docs/主题展示/新增主题/wuxia-wandering-swordsman.jpg', local: '主题展示--新增主题--wuxia-wandering-swordsman.webp', title: 'skins.wuxiaWanderingSwordsman.title' },
+  { category: 'themes', file: 'docs/主题展示/新增主题/xp-classic.jpg', local: '主题展示--新增主题--xp-classic.webp', title: 'skins.xpClassic.title' },
+  { category: 'themes', file: 'docs/主题展示/新增主题/xu-xiake-wandering.jpg', local: '主题展示--新增主题--xu-xiake-wandering.webp', title: 'skins.xuXiakeWandering.title' },
 ]
 
 export const galleryCategories: GalleryCategory[] = ['classic', 'images', 'ming', 'standard', 'themes']
