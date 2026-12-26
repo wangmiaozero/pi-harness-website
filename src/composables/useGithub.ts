@@ -1,13 +1,14 @@
 import { computed, onMounted, ref } from 'vue'
-import { RELEASES } from '../data'
+import { RELEASES } from '../data.ts'
 
-export type PlatformKey = 'mac-arm' | 'windows' | 'linux'
+export type PlatformKey = 'mac-arm' | 'mac-intel' | 'windows' | 'linux'
 
 interface Asset { name: string; browser_download_url: string }
 interface GithubRelease { tag_name: string; assets: Asset[] }
 
-export const platforms: { key: PlatformKey; name: string; sub: string }[] = [
+const targets: { key: PlatformKey; name: string; sub: string }[] = [
   { key: 'mac-arm', name: 'macOS', sub: 'Apple Silicon' },
+  { key: 'mac-intel', name: 'macOS', sub: 'Intel · x86_64' },
   { key: 'windows', name: 'Windows', sub: 'x64' },
   { key: 'linux', name: 'Linux', sub: 'x64' },
 ]
@@ -17,17 +18,21 @@ const stars = ref<number | null>(null)
 const platform = ref<PlatformKey>('mac-arm')
 let booted = false
 
-function assetFor(key: PlatformKey, assets: Asset[]) {
+export function assetFor(key: PlatformKey, assets: Asset[]) {
   const allowed = assets.filter(asset => !/nomascot|blockmap|\.sig$|checksum/i.test(asset.name))
   if (key === 'mac-arm') return allowed.find(asset => /arm64\.dmg$/i.test(asset.name))
+  if (key === 'mac-intel') return allowed.find(asset => /^Pi-Harness-\d+\.\d+\.\d+-x64\.dmg$/i.test(asset.name))
   if (key === 'windows') return allowed.find(asset => /Setup.*\.exe$/i.test(asset.name))
   return allowed.find(asset => /\.AppImage$/i.test(asset.name))
 }
 
+const platforms = computed(() =>
+  targets.filter(target => target.key !== 'mac-intel' || assetFor(target.key, release.value?.assets ?? []))
+)
 const selectedAsset = computed(() => assetFor(platform.value, release.value?.assets ?? []))
 const downloadUrl = computed(() => selectedAsset.value?.browser_download_url ?? RELEASES)
 const platformName = computed(() => {
-  const item = platforms.find(entry => entry.key === platform.value)
+  const item = platforms.value.find(entry => entry.key === platform.value)
   return item ? `${item.name} · ${item.sub}` : 'macOS · Apple Silicon'
 })
 

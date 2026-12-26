@@ -91,6 +91,7 @@
   "download.title1": "下一次靈感，",
   "download.title2": "從這裡開始。",
   "download.description": "安裝即可使用。社群版本內建原生 Pi 與 Node.js，無需另行設定執行環境。",
+  "download.intel": "自 v2.5.3 起提供 Intel Mac 預覽版，預計於 2027 年 11 月 29 日結束支援。請重新下載安裝。",
   "download.choose": "選擇你的系統",
   "download.free": "免費 · 開源",
   "download.for": "下載適用於",

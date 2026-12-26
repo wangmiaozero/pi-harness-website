@@ -91,6 +91,7 @@
   "download.title1": "Your next big idea",
   "download.title2": "starts here.",
   "download.description": "Install and start. Community builds bundle native Pi and Node.js, with no separate runtime setup required.",
+  "download.intel": "Intel Mac preview from v2.5.3. Support is scheduled to end on November 29, 2027. Please download and reinstall the app.",
   "download.choose": "CHOOSE YOUR PLATFORM",
   "download.free": "FREE · OPEN SOURCE",
   "download.for": "Download for",

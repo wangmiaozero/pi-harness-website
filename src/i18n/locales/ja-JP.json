@@ -91,6 +91,7 @@
   "download.title1": "次のアイデアは",
   "download.title2": "ここから。",
   "download.description": "インストールしてすぐに開始。コミュニティ版は Pi と Node.js を同梱し、ランタイムの個別設定は不要です。",
+  "download.intel": "Intel Mac プレビュー版は v2.5.3 から提供し、2027 年 11 月 29 日にサポートを終了する予定です。再度ダウンロードしてインストールしてください。",
   "download.choose": "プラットフォームを選択",
   "download.free": "無料 · オープンソース",
   "download.for": "ダウンロード：",
